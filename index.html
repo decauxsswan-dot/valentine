@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Valentine 💖</title>
+
+<style>
+
+    body {
+
+        height: 100vh;
+
+        margin: 0;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background: pink;
+
+        overflow: hidden;
+
+        font-family: 'Arial', sans-serif;
+
+    }
+
+
+    h1 {
+
+        color: #b3005e;
+
+        margin-bottom: 40px;
+
+    }
+
+
+    .buttons {
+
+        position: relative;
+
+    }
+
+
+    button {
+
+        padding: 15px 25px;
+
+        font-size: 18px;
+
+        border: none;
+
+        border-radius: 30px;
+
+        cursor: pointer;
+
+    }
+
+
+    #yes {
+
+        background-color: #ff4d88;
+
+        color: white;
+
+        margin-right: 20px;
+
+    }
+
+
+    #no {
+
+        background-color: #555;
+
+        color: white;
+
+        position: absolute;
+
+    }
+
+
+    .heart {
+
+        position: absolute;
+
+        color: red;
+
+        font-size: 20px;
+
+        animation: float 6s linear infinite;
+
+        opacity: 0.7;
+
+    }
+
+
+    @keyframes float {
+
+        0% { transform: translateY(100vh); }
+
+        100% { transform: translateY(-10vh); }
+
+    }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h1>Veux-tu être ma Valentine ? 💘</h1>
+
+
+<div class="buttons">
+
+    <button id="yes" onclick="alert('Je le savais 😍💖')">Oui</button>
+
+    <button id="no">Non</button>
+
+</div>
+
+
+<script>
+
+const noBtn = document.getElementById("no");
+
+const texts = ["Non", "Sure ?", "Pas cool", "Enft pas l choix mademoiselle"];
+
+let index = 0;
+
+
+noBtn.addEventListener("mouseover", () => {
+
+    const x = Math.random() * (window.innerWidth - 100);
+
+    const y = Math.random() * (window.innerHeight - 100);
+
+    noBtn.style.left = x + "px";
+
+    noBtn.style.top = y + "px";
+
+
+    index = (index + 1) % texts.length;
+
+    noBtn.textContent = texts[index];
+
+});
+
+
+// Cœurs
+
+setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+
+    document.body.appendChild(heart);
+
+
+    setTimeout(() => heart.remove(), 6000);
+
+}, 300);
+
+</script>
+
+
+</body>
+
+</html>
